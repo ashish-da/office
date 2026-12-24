@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Santa | Christmas Surprise</title>
+<style>
+:root{--green:#123d32;--red:#b8323c;--gold:#f3d58a;--cream:#fff8eb;--ink:#24342e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 14px 45px;background:radial-gradient(circle at top,#28624d,#123d32 55%,#092b24);font-family:Georgia,serif;color:var(--ink)}
+.wrap{max-width:760px;margin:auto}.top{text-align:center;color:#fff;padding:12px 8px 25px}.eyebrow{color:var(--gold);font:700 11px Arial;letter-spacing:4px;text-transform:uppercase}.top h1{font-size:clamp(40px,8vw,64px);margin:12px 0 8px;color:#fff7e8;text-shadow:0 4px #8b2630}.top p{font:15px Arial;color:#e5eee8}
+.card{background:var(--cream);border:1px solid #ead9b7;border-radius:22px;padding:clamp(20px,5vw,34px);margin-bottom:18px;box-shadow:0 18px 50px #031a1688}h2{margin:0 0 8px;color:var(--green);font-size:27px}.muted{font:14px/1.55 Arial;color:#65736b;margin:0 0 18px}
+label{display:block;font:700 12px Arial;letter-spacing:1px;text-transform:uppercase;margin:14px 0 7px;color:#43584d}input{width:100%;border:1px solid #c8d1c6;border-radius:11px;padding:14px;font:16px Arial;background:#fff}
+button{border:0;border-radius:11px;padding:13px 18px;font:700 14px Arial;cursor:pointer}.primary{background:var(--red);color:#fff;width:100%;margin-top:14px}.secondary{background:#e6eee5;color:var(--green)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.choice{background:#fffdf6;border:1px solid #e5d5b5;border-radius:16px;padding:24px 12px;color:var(--green)}.choice b{display:block;font:700 18px Arial;margin-top:8px}.choice span{font-size:36px}.hidden{display:none!important}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.notice{padding:12px 14px;background:#f2ead8;border-radius:11px;font:13px/1.5 Arial;color:#5d5749;margin-top:14px}
+.gift{width:180px;height:150px;position:relative;margin:18px auto;cursor:pointer;animation:bob 2s infinite}.base{position:absolute;bottom:0;left:10px;width:160px;height:105px;background:linear-gradient(90deg,#a51f2e,#d8474d,#a51f2e);border-radius:8px}.lid{position:absolute;top:34px;left:0;width:180px;height:32px;background:#d8474d;border-radius:7px;z-index:2}.ribbon{position:absolute;z-index:3;top:34px;bottom:0;left:78px;width:24px;background:#f5d783}.bow{position:absolute;z-index:4;top:0;left:62px;font-size:42px}.gift.open .lid{transform:translate(-15px,-30px) rotate(-16deg);transition:.4s}.gift.open{animation:none}
+@keyframes bob{50%{transform:translateY(-6px)}}.reveal{display:none;text-align:center;background:#fffdf6;border:2px dashed #d5b86e;border-radius:16px;padding:20px;margin-top:16px}.reveal.show{display:block}.recipient{font-size:38px;color:var(--red);margin:8px}.policy{margin-top:16px;padding:14px;border-radius:12px;background:#f4efe1;border:1px solid #e2d2ad;text-align:left;font:14px/1.6 Arial}.policy strong{color:#8b2630}
+ul{padding:0;list-style:none}li{padding:10px 0;border-bottom:1px solid #e7dfcf;font:14px Arial;display:flex;justify-content:space-between;gap:10px}.stats{font:14px Arial;margin:15px 0;color:var(--green)}footer{text-align:center;color:#d8e5db;font:12px Arial;padding:8px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.row{flex-direction:column}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="eyebrow">✦ A little Christmas magic ✦</div><h1>Secret Santa</h1><p>One name. One surprise. A little holiday joy.</p></header>
+<section class="card" id="home"><h2 style="text-align:center">Welcome to the Secret Santa party!</h2><p class="muted" style="text-align:center">Choose how you would like to continue.</p><div class="grid"><button class="choice" id="goAdmin"><span>🔐</span><b>Admin</b><small>Manage the fixed draw</small></button><button class="choice" id="goEmployee"><span>🎁</span><b>Employee</b><small>Reveal your surprise</small></button></div></section>
+<section class="card hidden" id="login"><h2>Admin login</h2><p class="muted">Sign in to create and publish the Secret Santa draw.</p><label>Username</label><input id="username" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button class="primary" id="loginBtn">Unlock dashboard</button><button class="secondary" id="back1" style="width:100%;margin-top:9px">Back</button><div class="notice">Default login: username <b>abcd</b>, password <b>54321</b>. Change these in the website code before publishing if required.</div></section>
+<section class="card hidden" id="employee"><h2>Find your Christmas surprise</h2><p class="muted">Choose your name from the participant list.</p><label>Your name</label><input id="employeeName" list="names" placeholder="Start typing your name"><datalist id="names"></datalist><button class="primary" id="findBtn">Find my gift 🎄</button><div id="giftArea" class="hidden" style="text-align:center;margin-top:18px"><p class="muted" id="hello"></p><div class="gift" id="gift" role="button" tabindex="0" aria-label="Open surprise gift"><div class="bow">🎀</div><div class="lid"></div><div class="base"></div><div class="ribbon"></div></div><small>CLICK THE GIFT TO REVEAL</small><div class="reveal" id="reveal"><div style="font-size:28px">✨🎄✨</div><small>YOU ARE GIVING A GIFT TO</small><div class="recipient" id="recipient"></div><p class="muted">Keep it a secret and make their Christmas special!</p><div class="policy"><strong>🎁 Secret Santa reminder:</strong> Giving a gift is part of our Christmas celebration. If you do not wish to purchase a gift, you can contribute <strong>₹100</strong> instead as a happy wish toward the day's celebration and party. Let's celebrate together!</div></div></div><div id="employeeMsg" class="notice hidden"></div><button class="secondary" id="back2" style="width:100%;margin-top:16px">Back</button></section>
+<section class="card hidden" id="admin"><div class="row"><div style="flex:2"><h2>Admin dashboard</h2><p class="muted">Names are read from the GitHub file <b>data.xlsx</b>. The published assignments are read from <b>matches.json</b>.</p></div><button class="secondary" id="logout">Log out</button></div>
+<div class="notice">Step 1: Update <b>data.xlsx</b> in GitHub. Step 2: create the draw below. Step 3: download <b>matches.json</b> and upload it to the same GitHub repository. Netlify will publish the fixed draw for everyone.</div>
+<h3 style="color:var(--green)">Participants loaded from data.xlsx</h3><ul id="participants"><li>Loading Excel file…</li></ul>
+<button class="primary" id="draw">🎁 Create / replace matches</button><button class="secondary" id="download" style="width:100%;margin-top:10px" disabled>Download matches.json</button>
+<div class="stats" id="stats"></div><h3 style="color:var(--green)">All matches (admin only on this page)</h3><ul id="matches"><li>No draw created in this session yet.</li></ul>
+<div class="notice">Neelam is automatically excluded from giving and receiving. Each remaining person gets one unique recipient, and nobody gets themselves. Creating a new draw replaces the previous draw file after you upload the new download to GitHub.</div></section>
+<footer>Made with 🎄 and Christmas cheer · Merry Christmas!</footer></main>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const ADMIN_USER='abcd', ADMIN_PASS='54321';
+let names=[], currentRecipient=null, generated=null, published=null;
+const $=id=>document.getElementById(id);
+function show(id){['home','login','employee','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function msg(id,text){$(id).textContent=text;$(id).classList.remove('hidden')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadFiles(){
+  if(!window.XLSX) throw new Error('The Excel reader could not load. Check your internet connection and reload.');
+  const response=await fetch('./data.xlsx',{cache:'no-store'});
+  if(!response.ok) throw new Error('Could not load data.xlsx. Confirm it is in the root of your GitHub repository.');
+  const wb=XLSX.read(await response.arrayBuffer(),{type:'array'});
+  const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
+  let list=rows.map(r=>String(r[0]??'').trim()).filter(Boolean);
+  if(list.length && ['name','names','employee','employees','participant','participants'].includes(list[0].toLowerCase())) list.shift();
+  const seen=new Set(); names=[];
+  for(const n of list){const k=n.toLocaleLowerCase();if(k!=='neelam'&&!seen.has(k)){seen.add(k);names.push(n)}}
+  $('participants').innerHTML=names.map(n=>`<li>${esc(n)}</li>`).join('')||'<li>No names found in data.xlsx.</li>';
+  $('names').innerHTML=names.map(n=>`<option value="${esc(n)}"></option>`).join('');
+  $('stats').textContent=`${names.length} eligible participants loaded from data.xlsx.`;
+  try{
+    const m=await fetch('./matches.json?'+Date.now(),{cache:'no-store'});
+    if(m.ok){const data=await m.json(); if(data.matches && Object.keys(data.matches).length){published=data;$('stats').textContent+=` Published draw: ${Object.keys(data.matches).length} assignments.`;}}
+  }catch(e){}
+}
+$('goAdmin').onclick=()=>show('login');
+$('goEmployee').onclick=async()=>{show('employee');$('employeeMsg').classList.add('hidden');try{await loadFiles()}catch(e){msg('employeeMsg',e.message)}};
+$('back1').onclick=()=>show('home');
+$('back2').onclick=()=>{currentRecipient=null;$('giftArea').classList.add('hidden');$('reveal').classList.remove('show');show('home')};
+$('loginBtn').onclick=async()=>{if($('username').value===ADMIN_USER&&$('password').value===ADMIN_PASS){show('admin');try{await loadFiles();if(published)renderMatches(published.matches)}catch(e){alert(e.message)}}else alert('Incorrect username or password.')};
+$('logout').onclick=()=>{ $('password').value='';$('username').value='';generated=null;$('download').disabled=true;show('home')};
+function renderMatches(matches){$('matches').innerHTML=Object.entries(matches).sort((a,b)=>a[0].localeCompare(b[0])).map(([giver,recipient])=>`<li><span>${esc(giver)}</span><b>→ ${esc(recipient)}</b></li>`).join('')||'<li>No matches yet.</li>'}
+function createDerangement(list){
+ if(list.length<2)throw new Error('At least two eligible participants are required.');
+ for(let attempt=0;attempt<10000;attempt++){
+  const shuffled=[...list];
+  for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}
+  if(shuffled.every((n,i)=>n.toLocaleLowerCase()!==list[i].toLocaleLowerCase())) return Object.fromEntries(list.map((n,i)=>[n,shuffled[i]]));
+ }
+ throw new Error('Could not create a valid draw. Please try again.');
+}
+$('draw').onclick=async()=>{try{await loadFiles();if(!confirm(`Create a new fixed draw for ${names.length} participants? This will replace the previous assignments when you publish the new matches.json.`))return;const matches=createDerangement(names);generated={version:1,generatedAt:new Date().toISOString(),excluded:['Neelam'],matches};renderMatches(matches);$('download').disabled=false;$('stats').textContent=`New draw ready: ${names.length} participants. Download matches.json and upload it to GitHub to publish.`;alert('Draw created. Now click Download matches.json and upload that file to your GitHub repository.')}catch(e){alert(e.message)}};
+$('download').onclick=()=>{if(!generated)return;const blob=new Blob([JSON.stringify(generated,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='matches.json';a.click();URL.revokeObjectURL(url)};
+$('findBtn').onclick=async()=>{const name=$('employeeName').value.trim();$('employeeMsg').classList.add('hidden');$('giftArea').classList.add('hidden');$('reveal').classList.remove('show');$('gift').classList.remove('open');currentRecipient=null;if(!name){msg('employeeMsg','Please enter your name.');return}
+ try{await loadFiles();const exact=names.find(n=>n.toLocaleLowerCase()===name.toLocaleLowerCase());if(!exact){msg('employeeMsg','Your name was not found in the participant list. Please check the spelling or contact the admin.');return}
+ if(!published){msg('employeeMsg','The Secret Santa draw has not been published yet. Please contact the admin.');return}
+ const match=Object.entries(published.matches).find(([giver])=>giver.toLocaleLowerCase()===exact.toLocaleLowerCase());if(!match){msg('employeeMsg','No assignment was found for your name. Please contact the admin.');return}
+ currentRecipient=match[1];$('hello').textContent=`Hello, ${exact}! Your surprise is ready. Click the gift box to unwrap it.`;$('giftArea').classList.remove('hidden');
+ }catch(e){msg('employeeMsg',e.message)}};
+function reveal(){if(!currentRecipient)return;$('gift').classList.add('open');$('recipient').textContent=currentRecipient;$('reveal').classList.add('show')}
+$('gift').onclick=reveal;$('gift').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}};
+</script></body></html>
