@@ -25,7 +25,7 @@ ul{padding:0;list-style:none}li{padding:10px 0;border-bottom:1px solid #e7dfcf;f
 <h3 style="color:var(--green)">Participants loaded from data.xlsx</h3><ul id="participants"><li>Loading Excel file…</li></ul>
 <button class="primary" id="draw">🎁 Create / replace matches</button><button class="secondary" id="download" style="width:100%;margin-top:10px" disabled>Download matches.json</button>
 <div class="stats" id="stats"></div><h3 style="color:var(--green)">All matches (admin only on this page)</h3><ul id="matches"><li>No draw created in this session yet.</li></ul>
-<div class="notice">Neelam is automatically excluded from giving and receiving. Each remaining person gets one unique recipient, and nobody gets themselves. Creating a new draw replaces the previous draw file after you upload the new download to GitHub.</div></section>
+<div class="notice">rohit is automatically excluded from giving and receiving. Each remaining person gets one unique recipient, and nobody gets themselves. Creating a new draw replaces the previous draw file after you upload the new download to GitHub.</div></section>
 <footer>Made with 🎄 and Christmas cheer · Merry Christmas!</footer></main>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
@@ -44,7 +44,7 @@ async function loadFiles(){
   let list=rows.map(r=>String(r[0]??'').trim()).filter(Boolean);
   if(list.length && ['name','names','employee','employees','participant','participants'].includes(list[0].toLowerCase())) list.shift();
   const seen=new Set(); names=[];
-  for(const n of list){const k=n.toLocaleLowerCase();if(k!=='neelam'&&!seen.has(k)){seen.add(k);names.push(n)}}
+  for(const n of list){const k=n.toLocaleLowerCase();if(k!=='rohit'&&!seen.has(k)){seen.add(k);names.push(n)}}
   $('participants').innerHTML=names.map(n=>`<li>${esc(n)}</li>`).join('')||'<li>No names found in data.xlsx.</li>';
   $('names').innerHTML=names.map(n=>`<option value="${esc(n)}"></option>`).join('');
   $('stats').textContent=`${names.length} eligible participants loaded from data.xlsx.`;
@@ -69,7 +69,7 @@ function createDerangement(list){
  }
  throw new Error('Could not create a valid draw. Please try again.');
 }
-$('draw').onclick=async()=>{try{await loadFiles();if(!confirm(`Create a new fixed draw for ${names.length} participants? This will replace the previous assignments when you publish the new matches.json.`))return;const matches=createDerangement(names);generated={version:1,generatedAt:new Date().toISOString(),excluded:['Neelam'],matches};renderMatches(matches);$('download').disabled=false;$('stats').textContent=`New draw ready: ${names.length} participants. Download matches.json and upload it to GitHub to publish.`;alert('Draw created. Now click Download matches.json and upload that file to your GitHub repository.')}catch(e){alert(e.message)}};
+$('draw').onclick=async()=>{try{await loadFiles();if(!confirm(`Create a new fixed draw for ${names.length} participants? This will replace the previous assignments when you publish the new matches.json.`))return;const matches=createDerangement(names);generated={version:1,generatedAt:new Date().toISOString(),excluded:['rohit'],matches};renderMatches(matches);$('download').disabled=false;$('stats').textContent=`New draw ready: ${names.length} participants. Download matches.json and upload it to GitHub to publish.`;alert('Draw created. Now click Download matches.json and upload that file to your GitHub repository.')}catch(e){alert(e.message)}};
 $('download').onclick=()=>{if(!generated)return;const blob=new Blob([JSON.stringify(generated,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='matches.json';a.click();URL.revokeObjectURL(url)};
 $('findBtn').onclick=async()=>{const name=$('employeeName').value.trim();$('employeeMsg').classList.add('hidden');$('giftArea').classList.add('hidden');$('reveal').classList.remove('show');$('gift').classList.remove('open');currentRecipient=null;if(!name){msg('employeeMsg','Please enter your name.');return}
  try{await loadFiles();const exact=names.find(n=>n.toLocaleLowerCase()===name.toLocaleLowerCase());if(!exact){msg('employeeMsg','Your name was not found in the participant list. Please check the spelling or contact the admin.');return}
